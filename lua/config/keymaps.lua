@@ -36,3 +36,9 @@ vim.keymap.set({ "n", "v", "o" }, "L", "$", { desc = "Go to end of line" })
 
 -- quit with ctrl-c
 vim.keymap.set("n", "<C-c>", "<cmd>qa<cr>", { desc = "Quit all" })
+
+-- LazyVim takes <C-l> for window navigation, so clear multicursors on <Esc> instead
+vim.keymap.set("n", "<Esc>", function()
+  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+  vim.cmd("nohlsearch")
+end, { desc = "Clear multicursors and hlsearch" })
